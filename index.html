@@ -18,7 +18,7 @@
       min-height: 100vh;
     }
 
-    /* === HALAMAN PERTAMA — GAMBAR FLORAL === */
+    /* === HALAMAN UTAMA === */
     #introPage {
       background: url('floral-bg.jpg') no-repeat center center;
       background-size: cover;
@@ -43,40 +43,41 @@
       position: relative;
       z-index: 1;
       background: rgba(255, 255, 255, 0.0);
-      padding: 40px 30px;
-      max-width: 480px;
+      padding: 40px 20px;
+      max-width: 340px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      margin-top: -30px;
     }
 
     h1 {
       font-family: 'Great Vibes', cursive;
-      font-size: 52px;
+      font-size: 46px;
       color: #8b3d5c;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
       font-weight: 400;
       line-height: 1.1;
       text-align: center;
     }
 
     .subtitle {
-      font-size: 17px;
+      font-size: 16px;
       color: #70585c;
-      margin-bottom: 35px;
+      margin-bottom: 20px;
       text-align: center;
     }
 
     .intro-quote {
-      font-size: 18px;
-      line-height: 1.8;
+      font-size: 17px;
+      line-height: 1.7;
       color: #5a4a42;
       font-style: italic;
-      margin-bottom: 45px;
+      margin-bottom: 35px;
       text-align: center;
-      max-width: 400px;
+      max-width: 300px;
     }
 
     .enter-btn {
@@ -100,10 +101,12 @@
       background: transparent;
       color: #86b88a;
       border: 1px dashed #a8d0ab;
-      font-size: 13px;
+      font-size: 14px;
       padding: 8px 20px;
-      margin-top: 20px;
-      opacity: 0.7;
+      margin-top: 15px;
+      opacity: 0.8;
+      border-radius: 20px;
+      cursor: pointer;
     }
 
     .admin-btn:hover {
@@ -116,6 +119,7 @@
       background-color: #fff0f4;
       min-height: 100vh;
       padding-bottom: 60px;
+      display: none;
     }
 
     .header {
@@ -125,7 +129,7 @@
 
     h2 {
       font-family: 'Great Vibes', cursive;
-      font-size: 38px;
+      font-size: 36px;
       color: #b85c7f;
       margin-bottom: 8px;
       font-weight: 400;
@@ -185,10 +189,6 @@
       line-height: 1.5;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
     /* Telefon: 1 kolum */
     @media (max-width: 480px) {
       .gallery-grid {
@@ -198,7 +198,11 @@
         font-size: 36px;
       }
       .intro-quote {
-        font-size: 16px;
+        font-size: 15px;
+      }
+      .intro-content {
+        margin-top: -20px;
+        padding: 30px 15px;
       }
     }
   </style>
@@ -216,25 +220,25 @@
       </p>
       <button class="enter-btn" onclick="openMemories()">Open Memories</button>
       <br>
-      <button class="enter-btn admin-btn" onclick="alert('Upload your images and edit the HTML file to add new memories.')">Admin — Add Memory</button>
+      <button class="admin-btn" onclick="alert('Edit terus dalam fail index.html anda untuk tambah kenangan!')">Admin — Add Memory</button>
     </div>
   </div>
 
   <!-- HALAMAN GALERI -->
-  <div id="memoriesPage" class="hidden">
+  <div id="memoriesPage">
     <div class="header">
-      <a href="#" class="back-btn" onclick="goBack()">Back</a>
+      <a href="#" class="back-btn" onclick="goBack()">← Back</a>
       <h2>Our Memories</h2>
       <p class="subtitle">Scroll down to cherish the moments</p>
     </div>
 
-    <div class="gallery-grid">
-      <!-- SALIN BLOK NI UNTUK SETIAP GAMBAR BARU:
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- TAMBAH KENANGAN DI SINI CONTOH:
       <div class="memory-item">
-        <img src="nama-fail-gambar.jpg" alt="Memory">
+        <img src="gambar1.jpg" alt="Memory">
         <div class="memory-info">
-          <div class="memory-name"></div>
-          <div class="memory-text"></div>
+          <div class="memory-name">Nama / Tarikh</div>
+          <div class="memory-text">Ayat kenangan yang indah...</div>
         </div>
       </div>
       -->
@@ -243,13 +247,13 @@
 
   <script>
     function openMemories() {
-      document.getElementById('introPage').classList.add('hidden');
-      document.getElementById('memoriesPage').classList.remove('hidden');
+      document.getElementById('introPage').style.display = 'none';
+      document.getElementById('memoriesPage').style.display = 'block';
       window.scrollTo(0, 0);
     }
     function goBack() {
-      document.getElementById('memoriesPage').classList.add('hidden');
-      document.getElementById('introPage').classList.remove('hidden');
+      document.getElementById('memoriesPage').style.display = 'none';
+      document.getElementById('introPage').style.display = 'flex';
     }
   </script>
 </body>
