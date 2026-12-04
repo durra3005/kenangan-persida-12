@@ -18,7 +18,6 @@
       min-height: 100vh;
     }
 
-    /* === HALAMAN UTAMA === */
     #introPage {
       background: url('floral-bg.jpg') no-repeat center center;
       background-size: cover;
@@ -42,52 +41,60 @@
     .intro-content {
       position: relative;
       z-index: 1;
-      padding: 20px 10px;
-      max-width: 320px;
+      padding: 15px 10px;
+      max-width: 300px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-top: 10px;
+      margin-top: 5px;
     }
 
     h1 {
       font-family: 'Great Vibes', cursive;
-      font-size: 40px;
+      font-size: 38px;
       color: #8b3d5c;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       font-weight: 400;
-      line-height: 1.2;
+      line-height: 1.1;
       text-align: center;
     }
 
     .subtitle {
-      font-size: 15px;
+      font-size: 14px;
       color: #70585c;
-      margin-bottom: 18px;
+      margin-bottom: 15px;
       text-align: center;
     }
 
     .intro-quote {
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.6;
       color: #5a4a42;
       font-style: italic;
-      margin-bottom: 28px;
+      margin-bottom: 25px;
       text-align: center;
-      max-width: 280px;
+      max-width: 260px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
     }
 
     .enter-btn {
       background: #86b88a;
       color: white;
       border: none;
-      padding: 11px 38px;
+      padding: 10px 32px;
       border-radius: 25px;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       transition: background 0.3s, transform 0.2s;
+      width: 200px;
     }
 
     .enter-btn:hover {
@@ -95,7 +102,29 @@
       transform: translateY(-2px);
     }
 
-    /* === HALAMAN GALERI === */
+    .secondary-btn {
+      background: transparent;
+      color: #86b88a;
+      border: 1px solid #86b88a;
+      padding: 9px 30px;
+      border-radius: 25px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 200px;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(134, 184, 138, 0.1);
+    }
+
+    #addPage {
+      background-color: #fff0f4;
+      min-height: 100vh;
+      padding-bottom: 60px;
+      display: none;
+    }
+
     #memoriesPage {
       background-color: #fff0f4;
       min-height: 100vh;
@@ -128,11 +157,120 @@
       text-decoration: underline;
     }
 
-    /* === GRID 2 KOLUM === */
+    .form-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      max-width: 420px;
+      margin: 0 auto;
+      box-shadow: 0 3px 12px rgba(184, 92, 127, 0.08);
+    }
+
+    .form-title {
+      font-size: 22px;
+      color: #5a4a42;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      background: #f7f2ea;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .field {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      color: #5a4a42;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: #9b6258;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #d4c5b8;
+      background: #fffbf8;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #5a4a42;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #86b88a;
+    }
+
+    .upload-btn {
+      border: 2px dashed #c5d8c6;
+      background: #f4f9f4;
+      color: #5a7c5c;
+      padding: 20px;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .upload-btn:hover {
+      background: #eaf4ea;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #86b88a;
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-text {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #70585c;
+    }
+
+    .error-text {
+      color: #9b6258;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
+      gap: 20px;
       max-width: 680px;
       margin: 0 auto;
       padding: 0 20px;
@@ -147,43 +285,56 @@
 
     .memory-item img {
       width: 100%;
-      height: 220px;
+      height: 200px;
       object-fit: cover;
       display: block;
     }
 
     .memory-info {
-      padding: 16px;
+      padding: 14px;
     }
 
     .memory-name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: #5a4a42;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .memory-text {
-      font-size: 14px;
+      font-size: 13px;
       color: #6b5b5f;
       font-style: italic;
       line-height: 1.5;
     }
 
-    /* Telefon */
+    .gallery-empty {
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      text-align: center;
+      color: #806f60;
+      font-size: 14px;
+    }
+
     @media (max-width: 480px) {
       .gallery-grid {
         grid-template-columns: 1fr;
       }
       h1 {
-        font-size: 34px;
+        font-size: 32px;
       }
       .intro-quote {
-        font-size: 15px;
+        font-size: 14px;
       }
       .intro-content {
         margin-top: 0;
         padding: 10px;
+        max-width: 280px;
+      }
+      .enter-btn, .secondary-btn {
+        width: 180px;
+        padding: 9px 28px;
+        font-size: 14px;
       }
     }
   </style>
@@ -191,7 +342,6 @@
 </head>
 <body>
 
-  <!-- HALAMAN PERTAMA -->
   <div id="introPage">
     <div class="intro-content">
       <h1>A Night to Remember</h1>
@@ -199,43 +349,217 @@
       <p class="intro-quote">
         "Some chapters end, but the stories we wrote together will forever live on."
       </p>
-      <button class="enter-btn" onclick="openMemories()">Open Memories</button>
+      <div class="button-group">
+        <button class="enter-btn" onclick="openAddPage()">Add Memory ♡</button>
+        <button class="secondary-btn" onclick="openGallery()">View Gallery</button>
+      </div>
     </div>
   </div>
 
-  <!-- HALAMAN GALERI -->
+  <div id="addPage">
+    <div class="header">
+      <a href="#" class="back-btn" onclick="goBackToHome()">← Back</a>
+      <h2>Share Your Memory</h2>
+      <p class="subtitle">Upload a photo & leave a message ♡</p>
+    </div>
+    <div class="form-card">
+      <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('photoInput').click()">
+        📷 Tap to Choose Photo
+      </button>
+      <input type="file" id="photoInput" accept="image/*" style="display:none;">
+      <img id="previewImg" class="preview-img" alt="Preview">
+      
+      <div class="field">
+        <label>Your Name <span class="required">*</span></label>
+        <input type="text" id="guestName" placeholder="Enter your name" maxlength="80">
+      </div>
+      
+      <div class="field">
+        <label>Your Message</label>
+        <textarea id="guestMessage" placeholder="Write something lovely..." maxlength="500"></textarea>
+      </div>
+      
+      <div id="errorMsg" class="error-text">Please enter your name ♡</div>
+      <button class="submit-btn" id="submitBtn" onclick="submitMemory()">Submit Memory ♡</button>
+      <div id="statusText" class="status-text"></div>
+    </div>
+  </div>
+
   <div id="memoriesPage">
     <div class="header">
-      <a href="#" class="back-btn" onclick="goBack()">← Back</a>
+      <a href="#" class="back-btn" onclick="goBackToHome()">← Back</a>
       <h2>Our Memories</h2>
-      <p class="subtitle">Scroll down to cherish the moments</p>
+      <p class="subtitle">Cherished forever ♡</p>
     </div>
-
     <div class="gallery-grid" id="galleryGrid">
-      <!-- TAMBAH KENANGAN DI SINI:
-      <div class="memory-item">
-        <img src="gambar.jpg" alt="Memory">
-        <div class="memory-info">
-          <div class="memory-name">Tajuk / Tarikh</div>
-          <div class="memory-text">Ayat kenangan...</div>
-        </div>
-      </div>
-      -->
+      <div class="gallery-empty">Loading memories... ♡</div>
     </div>
   </div>
 
   <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQ-diar9o1Rr6Sf_NvzkL0a6xva1YEBvndD4MVlwXvu3oAyGxoEQuRLJMWUXb_ILKt/exec";
-  
-    function openMemories() {
-      document.getElementById('introPage').style.display = 'none';
-      document.getElementById('memoriesPage').style.display = 'block';
-      window.scrollTo(0, 0);
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQ-diar9o1Rr6Sf_NvzkL0a6xva1YEBvndD4MVlwXvu3oAyGxoEQuRLJMWUXb_ILKt/exec";
+
+    const introPage = document.getElementById('introPage');
+    const addPage = document.getElementById('addPage');
+    const memoriesPage = document.getElementById('memoriesPage');
+    const photoInput = document.getElementById('photoInput');
+    const previewImg = document.getElementById('previewImg');
+    const guestName = document.getElementById('guestName');
+    const guestMessage = document.getElementById('guestMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusText = document.getElementById('statusText');
+    const errorMsg = document.getElementById('errorMsg');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    let selectedImageData = null;
+
+    function openAddPage() {
+      introPage.style.display = 'none';
+      memoriesPage.style.display = 'none';
+      addPage.style.display = 'block';
+      resetForm();
     }
-    function goBack() {
-      document.getElementById('memoriesPage').style.display = 'none';
-      document.getElementById('introPage').style.display = 'flex';
+
+    function openGallery() {
+      introPage.style.display = 'none';
+      addPage.style.display = 'none';
+      memoriesPage.style.display = 'block';
+      loadGallery();
     }
+
+    function goBackToHome() {
+      addPage.style.display = 'none';
+      memoriesPage.style.display = 'none';
+      introPage.style.display = 'flex';
+    }
+
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Please choose an image file ♡');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        selectedImageData = event.target.result;
+        previewImg.src = selectedImageData;
+        previewImg.style.display = 'block';
+        document.getElementById('uploadBtn').textContent = '✓ Photo Selected';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function submitMemory() {
+      const name = guestName.value.trim();
+      const message = guestMessage.value.trim();
+
+      if (!name) {
+        errorMsg.style.display = 'block';
+        guestName.focus();
+        return;
+      }
+      if (!selectedImageData) {
+        statusText.textContent = 'Please choose a photo first ♡';
+        statusText.style.color = '#9b6258';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+      submitBtn.disabled = true;
+      statusText.textContent = 'Saving... ♡';
+      statusText.style.color = '#5a7c5c';
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'saveMemory',
+            image: selectedImageData,
+            name: name,
+            message: message
+          })
+        });
+
+        const result = await response.json();
+        
+        if (result.success) {
+          statusText.textContent = 'Saved successfully! ♡';
+          statusText.style.color = '#5a7c5c';
+          setTimeout(() => {
+            resetForm();
+            openGallery();
+          }, 1200);
+        } else {
+          throw new Error(result.error || 'Save failed');
+        }
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = 'Something went wrong. Try again ♡';
+        statusText.style.color = '#9b6258';
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function loadGallery() {
+      galleryGrid.innerHTML = '<div class="gallery-empty">Loading memories... ♡</div>';
+      try {
+        const response = await fetch(SCRIPT_URL + '?action=getMemories&t=' + Date.now());
+        const result = await response.json();
+        
+        if (!result.success) throw new Error(result.error);
+        
+        const memories = result.memories || [];
+        galleryGrid.innerHTML = '';
+        
+        if (memories.length === 0) {
+          galleryGrid.innerHTML = '<div class="gallery-empty">No memories yet. Be the first! ♡</div>';
+          return;
+        }
+        
+        memories.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'memory-item';
+          div.innerHTML = `
+            <img src="${item.url}" alt="Memory" loading="lazy">
+            <div class="memory-info">
+              <div class="memory-name">${escapeHtml(item.name)}</div>
+              ${item.message ? `<div class="memory-text">${escapeHtml(item.message)}</div>` : ''}
+            </div>
+          `;
+          galleryGrid.appendChild(div);
+        });
+      } catch (err) {
+        console.error(err);
+        galleryGrid.innerHTML = '<div class="gallery-empty">Unable to load memories. Please refresh ♡</div>';
+      }
+    }
+
+    function resetForm() {
+      selectedImageData = null;
+      previewImg.src = '';
+      previewImg.style.display = 'none';
+      guestName.value = '';
+      guestMessage.value = '';
+      errorMsg.style.display = 'none';
+      statusText.textContent = '';
+      submitBtn.disabled = false;
+      document.getElementById('uploadBtn').textContent = '📷 Tap to Choose Photo';
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    const observer = new MutationObserver(function() {
+      if (memoriesPage.style.display === 'block') {
+        loadGallery();
+      }
+    });
+    observer.observe(memoriesPage, { attributes: true, attributeFilter: ['style'] });
   </script>
 </body>
 </html>
