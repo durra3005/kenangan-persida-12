@@ -378,18 +378,6 @@ html, body {
       <input type="file" id="photoInput" accept="image/*" style="display:none;">
       <img id="previewImg" class="preview-img" alt="Preview">
       
-      <div class="field">
-        <label>Your Name <span class="required">*</span></label>
-        <input type="text" id="guestName" placeholder="Enter your name" maxlength="80">
-      </div>
-      
-      <div class="field">
-        <label>Your Message</label>
-        <textarea id="guestMessage" placeholder="Write something lovely..." maxlength="500"></textarea>
-      </div>
-      
-      <div id="errorMsg" class="error-text">Please enter your name ♡</div>
-      <button class="submit-btn" id="submitBtn" onclick="submitMemory()">Submit Memory ♡</button>
       <div id="statusText" class="status-text"></div>
     </div>
   </div>
@@ -406,7 +394,7 @@ html, body {
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQ-diar9o1Rr6Sf_NvzkL0a6xva1YEBvndD4MVlwXvu3oAyGxoEQuRLJMWUXb_ILKt/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvR6LE4PXTXj4LtkYfvbfHna9Yq3MfLObHpq8l5lGq6pdLmhxyrJFT7rz1FGnOFE7L/exec";
 
     const introPage = document.getElementById('introPage');
     const addPage = document.getElementById('addPage');
