@@ -207,7 +207,7 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 15px;
       max-width: 680px;
       margin: 0 auto;
       padding: 0 20px;
@@ -216,16 +216,17 @@
       background: #fff;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(184, 92, 127, 0.08);
+      box-shadow: none;
     }
     .memory-item img {
       width: 100%;
-      height: 200px;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       display: block;
+      border-radius: 12px;
     }
     .memory-info {
-      padding: 14px;
+      display: none;
     }
     .memory-name {
       font-size: 15px;
@@ -301,7 +302,7 @@
     <div class="header">
       <a href="#" class="back-btn" onclick="goBackToHome()">← Back</a>
       <h2>Our Memories</h2>
-      <p class="subtitle">Photos shared by everyone ♡</p>
+      <p class="subtitle">Hold picture to save to your device ♡</p>
     </div>
     <div class="gallery-grid" id="galleryGrid">
       <div class="gallery-empty">Loading photos... ♡</div>
@@ -419,9 +420,7 @@
           div.className = 'memory-item';
           div.innerHTML = `
             <img src="${item.imageUrl}" alt="Memory" loading="lazy">
-            <div class="memory-info">
-              <div class="memory-name">Memory ♡</div>
-            </div>
+        
           `;
           galleryGrid.appendChild(div);
         });
